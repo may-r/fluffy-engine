@@ -1,0 +1,50 @@
+# fluffy-engine — Router Ad Blocker
+# DNS server that blocks ads, trackers and malware for the entire network.
+
+listen    = ":53"
+upstreams = ["1.1.1.1:53", "8.8.8.8:53", "9.9.9.9:53"]
+
+# block_mode: "nxdomain" (recommended) or "null" (returns 0.0.0.0)
+# Use "null" for devices that keep retrying on NXDOMAIN (some smart TVs, old iOS).
+block_mode = "nxdomain"
+
+# How often to re-download blocklists
+refresh_interval = "24h"
+
+[cache]
+size = 10000
+ttl  = "5m"
+
+[metrics]
+enabled = true
+listen  = ":9153"   # Prometheus-format /metrics endpoint
+
+[log]
+level  = "info"    # debug | info | warn | error
+format = "text"    # text | json
+
+# ─── Blocklists ──────────────────────────────────────────────────────────────
+
+[[blocklist]]
+name    = "StevenBlack-Unified"
+url     = "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts"
+format  = "hosts"
+enabled = true
+
+[[blocklist]]
+name    = "AdGuard-Base"
+url     = "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt"
+format  = "adblock"
+enabled = true
+
+[[blocklist]]
+name    = "OISD-Basic"
+url     = "https://basic.oisd.nl/domainswild"
+format  = "domains"
+enabled = true
+
+[[blocklist]]
+name    = "hagezi-Pro"
+url     = "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/domains/pro.txt"
+format  = "domains"
+enabled = true
